@@ -5,7 +5,7 @@
 #define LED_PIN_SELECTOR        (1 << LED_PIN_ORDINAL)
 #define GPIOG_LED_PIN_MODE      (LED_PIN_ORDINAL * 2)
 
-unsigned int blink_delay_count = 499999;
+unsigned int blink_delay_count = 4999;
 
 int main(void)
 {
