@@ -1,2 +1,3 @@
 1 - where did pin 13 come from? [check back in previous video]
-2 - why pointer to volatile unsigned int _pointer_? not pointer - first asterisk dereference operator used to access value at pointer
+2 - why pointer to volatile unsigned int _pointer_? not pointer - first asterisk dereference 
+operator used to access value at pointer

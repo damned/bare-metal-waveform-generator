@@ -16,7 +16,7 @@
 #include "stm32f429xx.h"
 
 
-/** local only defintions */
+/** local only definitions */
 
 /* pin definitions*/
 #define LED_PIN_ORDINAL     13
@@ -24,11 +24,16 @@
 #define GPIOG_LED_PIN_MODE  (LED_PIN_ORDINAL * 2)
 
 /* phase locked loop configuration definitions */
-#define PLL_M   4   // bits 0-5
-#define PLL_N   72  // bits 6-14
-#define PLL_P   0   // bits 16-17
-#define PLL_Q   3   // bits 24-27
-#define PLL_SRC 1   // bit 22
+#define PLL_M   4           // bits 0-5
+#define PLL_M_BIT_INDEX     0
+#define PLL_N   72          // bits 6-14
+#define PLL_N_BIT_INDEX     6
+#define PLL_P   0           // bits 16-17
+#define PLL_P_BIT_INDEX     16
+#define PLL_Q   3           // bits 24-27
+#define PLL_Q_BIT_INDEX     24
+#define PLL_SRC 1           // bit 22
+#define PLL_SRC_BIT_INDEX   22
 
 
 /** local function prototypes */
@@ -51,6 +56,9 @@ int main(void)
 
     /* Loop forever */
     for(;;) {
+
+        for (int i=0; i < 999999; i++); // sleep
+
         GPIOG->ODR ^= LED_PIN_SELECTOR;      // toggle LED pin
     }
 }
@@ -103,7 +111,12 @@ void init_external_clock()
     RCC->CFGR |= RCC_CFGR_PPRE2_DIV1;
 
     // configure the main PLL
-    RCC->PLLCFGR = (PLL_M << 0) | (PLL_N << 6) | (PLL_P << 16) | (PLL_Q << 24) | (PLL_SRC << 22);
+    RCC->PLLCFGR =
+            (PLL_M << PLL_M_BIT_INDEX) |
+            (PLL_N << PLL_N_BIT_INDEX) |
+            (PLL_P << PLL_P_BIT_INDEX) |
+            (PLL_Q << PLL_Q_BIT_INDEX) |
+            (PLL_SRC << PLL_SRC_BIT_INDEX);
 
     // enable the PLL and wait for it to become ready
     RCC->CR |= RCC_CR_PLLON;
